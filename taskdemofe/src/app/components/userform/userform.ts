@@ -1,7 +1,6 @@
 import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { userServices, User } from '../../api/services/user/user.services';
+import { UserServices, User } from '../../api/services/user/user.services';
 
 @Component({
   selector: 'app-userform',
@@ -14,7 +13,7 @@ export class Userform implements OnInit {
   readonly cancel = output<void>();
   readonly saved = output<void>();
 
-  private readonly http = inject(HttpClient);
+  private readonly userService = inject(UserServices);
   private readonly fb = inject(FormBuilder);
   readonly saving = signal(false);
   readonly errorMessage = signal('');
@@ -77,8 +76,8 @@ export class Userform implements OnInit {
     const user = this.user();
     this.saving.set(true);
     const request = user
-      ? userServices.updateUser(this.http, user.id, payload)
-      : userServices.createUser(this.http, payload);
+      ? this.userService.updateUser(user.id, payload)
+      : this.userService.createUser(payload);
 
     request.subscribe({
       next: () => {

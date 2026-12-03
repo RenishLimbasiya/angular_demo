@@ -1,8 +1,7 @@
 import { Component, inject, OnInit, output, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { Pagination } from '../pagination/pagination';
-import { User, userServices } from '../../api/services/user/user.services';
+import { User, UserServices } from '../../api/services/user/user.services';
 
 @Component({
   selector: 'app-userlist',
@@ -11,10 +10,12 @@ import { User, userServices } from '../../api/services/user/user.services';
   styleUrl: './userlist.css',
 })
 export class Userlist implements OnInit {
+
+  constructor(private readonly userService: UserServices) { }
+
   readonly editUser = output<User>();
   readonly addUser = output<void>();
-
-  private readonly http = inject(HttpClient);
+  readonly setUserId = output<string>();
   readonly users = signal<User[]>([]);
   readonly loading = signal(false);
 
@@ -24,7 +25,7 @@ export class Userlist implements OnInit {
 
   fetchAllUsers(): void {
     this.loading.set(true);
-    userServices.getUsers(this.http).subscribe({
+    this.userService.getUsers().subscribe({
       next: (response) => {
         this.users.set(response.data);
         this.loading.set(false);

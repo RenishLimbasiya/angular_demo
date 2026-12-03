@@ -58,7 +58,8 @@
                 Edit
               </button>
 
-              <button class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-2 rounded-md text-sm">
+              <button (click)="setUserId.emit(user.id)"
+                class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-2 rounded-md text-sm">
                 Delete
               </button>
             </div>

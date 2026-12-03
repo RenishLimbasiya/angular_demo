@@ -2,7 +2,7 @@ import express from 'express';
 import { userController } from './user.controller.js';
 import { validateBody, validateParams } from '../../middleware/validate.middleware.js';
 // import { authMiddleware } from '../../middleware/auth.middleware.js';
-import { requireOwnUser } from '../../middleware/authorization.middleware.js';
+// import { requireOwnUser } from '../../middleware/authorization.middleware.js';
 import { updateUserSchema, userIdParamsSchema } from './user.validation.js';
 
 const userRouter = express.Router();
@@ -14,21 +14,21 @@ userRouter.post('/', userController.create);
 userRouter.get(
   '/:id',
   validateParams(userIdParamsSchema),
-  requireOwnUser,
+  // requireOwnUser,
   userController.fetchById,
 );
 
 userRouter.patch(
   '/:id',
   validateParams(userIdParamsSchema),
-  requireOwnUser,
+  // requireOwnUser,
   validateBody(updateUserSchema),
   userController.update,
 );
 userRouter.delete(
   '/:id',
   validateParams(userIdParamsSchema),
-  requireOwnUser,
+  // requireOwnUser,
   userController.remove,
 );
 
